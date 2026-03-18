@@ -1,0 +1,179 @@
+/* ベース設定 */
+/* IDとタグ名を組み合わせて、詳細度（優先順位）を極限まで高めた書き方 */
+html body #history-section div.history-header form {
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-block !important; /* 他のflexの影響を遮断 */
+    width: auto !important;
+}
+
+body {
+    background-color: #f4f7f6;
+    margin: 0;
+    padding-top: 100px; /* 250pxは長すぎるので調整。お好みで変えてください */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* body自身が中央寄せするのではなく、中身に幅を持たせるための設定 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 計算カード */
+.calc-card {
+    background: white;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 8px 8px rgba(125, 125, 0, 0.5);
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #ff0000;
+    transform: scale(1.1); /* 1.5は大きすぎるので1.1に調整 */
+}
+
+/* 結果表示 */
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 1.25rem;
+    color: #333;
+    background: #e7f3ff;
+    border-radius: 50px;
+    border: 1px solid #b3d7ff;
+    min-height: 1.5rem;
+}
+
+/* --- 履歴セクション（ここが本番） --- */
+#history-section {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    
+    /* 重要なポイント：bodyの圧縮に負けないよう、具体的な幅を固定する */
+    width: 500px; 
+    max-width: 95%; /* 画面が狭い時用 */
+}
+
+.history-header {
+    position: relative; /* ボタンを絶対配置するための基準 */
+    width: 100%;
+    display: flex;
+    justify-content: center; /* タイトルを真ん中に */
+    align-items: center;
+    padding: 20px 0;
+}
+
+.history-header h3 {
+    margin: 0;
+}
+
+/* 全削除ボタンのフォーム */
+.history-header form {
+    position: absolute; /* 親(header)を基準に浮かす */
+    right: 0;           /* 右端に吸着 */
+    top: 50%;
+    transform: translateY(-50%);
+    
+    /* 以前の白い箱設定を完全に打ち消す */
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.btn-delete {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* 履歴リスト */
+#history-list {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+#history-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.extra-history {
+    display: none !important;
+}
+
+.extra-history.show {
+    display: flex !important;
+}
+
+.icon-delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+}
+
+.icon-delete-btn:hover {
+    color: #ff4d4d;
+}
+
+/* アニメーション */
+.fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .calc-card {
+        flex-direction: column;
+        width: 90%;
+    }
+    input, select, button {
+        width: 100%;
+    }
+}
